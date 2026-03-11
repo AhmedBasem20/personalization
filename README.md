@@ -89,3 +89,9 @@ pnpm dev        # starts on :3001 (backend must be running on :3000)
 - **Claim validation** is enforced server-side: the service checks `usedClaimIds ⊆ allowedClaims` after every generation. If the model returns a claim ID not in the allowed set, the response is rejected.
 - On validation failure the service retries exactly once. If the retry also fails validation, a deterministic fallback headline (built from the first allowed claim) is returned — the model never controls which claims reach the user without passing validation.
 - The `provider` field in every response makes it transparent whether the output came from the model (`"mock"`) or the safety fallback (`"fallback"`).
+
+## Further Improvements
+
+- **Cache `/decide` on the preview page** — debounce or cache recent decisions client-side to avoid redundant API calls on rapid profile switches.
+- **Rate-limit & protect admin endpoints** — add rate limiting and authentication (e.g. API keys or JWT) to admin-facing routes like the preview panel.
+- **Real LLM provider** — replace the mock headline generator with an actual LLM provider (e.g. Claude API) for production-quality copy generation.
